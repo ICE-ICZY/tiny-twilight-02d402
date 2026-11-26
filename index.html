@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>សិរីមង្គលពិធីភ្ជាប់ពាក្យ — ប៊ុនរិត &amp; ចាន់រ៉ុង</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Khmer Moul & Battambang + Cormorant Garamond -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Battambang:wght@400;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Moul&display=swap"
+    rel="stylesheet"
+  />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: "#F8F6F0",
+            celadon: "#DCE7E2",
+            celadonDeep: "#9AB1A7",
+            sage: "#5E776B",
+            sageDark: "#3F544A",
+            goldLight: "#FFF7D1",
+            goldBright: "#FFD370",
+            goldMid: "#D4AF37",
+            goldBronze: "#6C4815",
+            goldDark: "#4A2C04",
+            roseBlush: "#E8CBC6",
+            roseDusty: "#C99E9B",
+            ink: "#2E2920"
+          },
+          fontFamily: {
+            moul: ["'Moul'", "serif"],
+            battambang: ["'Battambang'", "sans-serif"],
+            serifDisplay: ["'Cormorant Garamond'", "Georgia", "serif"]
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-ivory: #f8f6f0;
+      --bg-celadon: #dce7e2;
+      --sage-accent: #5e776b;
+      --gold-gradient: linear-gradient(
+        125deg,
+        #4a2c04 0%,
+        #a57c01 16%,
+        #fff7d1 33%,
+        #ffd370 46%,
+        #d4af37 60%,
+        #6c4815 78%,
+        #fff7d1 90%,
+        #4a2c04 100%
+      );
+      --gold-bevel-box: linear-gradient(
+        145deg,
+        #fff7d1 0%,
+        #d4af37 28%,
+        #8f6512 55%,
+        #ffd370 78%,
+        #593809 100%
+      );
+    }
+
+    body {
+      background-color: var(--bg-celadon);
+      background-image:
+        radial-gradient(circle at 18% 12%, rgba(255, 250, 232, 0.85) 0%, transparent 45%),
+        radial-gradient(circle at 82% 20%, rgba(248, 246, 240, 0.9) 0%, transparent 48%),
+        radial-gradient(circle at 50% 65%, rgba(255, 255, 255, 0.72) 0%, transparent 60%),
+        linear-gradient(160deg, #e5efea 0%, #f6f3ea 45%, #d6e3dd 100%);
+      color: #2e2920;
+      font-family: 'Battambang', sans-serif;
+      overflow-x: hidden;
+    }
+
+    .font-khmer-title {
+      font-family: 'Moul', serif;
+      line-height: 2.1;
+      padding-top: 0.35em;
+      overflow: visible;
+    }
+
+    .font-khmer-body {
+      font-family: 'Battambang', sans-serif;
+      line-height: 1.95;
+    }
+
+    .font-latin-display {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    /* Metallic Gold Foil Text & Accents */
+    .gold-foil-text {
+      background: var(--gold-gradient);
+      background-size: 200% 200%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      line-height: 2.1;
+      padding-top: 0.35em;
+      overflow: visible;
+      display: inline-block;
+      filter: drop-shadow(0 1px 1px rgba(74, 44, 4, 0.28));
+      animation: goldSheenShift 8s ease-in-out infinite;
+    }
+
+    @keyframes goldSheenShift {
+      0%, 100% {
+        background-position: 0% 50%;
+      }
+      50% {
+        background-position: 100% 50%;
+      }
+    }
+
+    @keyframes softFloatIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-soft-in {
+      animation: softFloatIn 0.75s ease-out both;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .gold-foil-text,
+      .animate-soft-in {
+        animation: none !important;
+      }
+    }
+
+    /* Double Gold Frame with Subtle Marbled Ivory & Celadon Parchment */
+    .invitation-outer-card {
+      background:
+        radial-gradient(ellipse at 50% 25%, rgba(255, 255, 255, 0.85) 0%, rgba(248, 246, 240, 0.78) 55%, rgba(220, 231, 226, 0.82) 100%);
+      border: 2px solid #c99e32;
+      box-shadow:
+        0 18px 40px -14px rgba(74, 44, 4, 0.24),
+        inset 0 0 0 1px rgba(255, 247, 209, 0.9);
+    }
+
+    .double-gold-inner {
+      border: 1.5px solid #d4af37;
+      box-shadow:
+        inset 0 0 0 4px rgba(248, 246, 240, 0.85),
+        inset 0 0 0 5.5px rgba(184, 138, 36, 0.55);
+      background:
+        radial-gradient(circle at 50% 18%, rgba(255, 255, 255, 0.92) 0%, rgba(248, 246, 240, 0.84) 62%, rgba(232, 240, 236, 0.72) 100%);
+    }
+
+    .gold-ribbon-plate {
+      background: linear-gradient(
+        90deg,
+        rgba(220, 231, 226, 0.72) 0%,
+        rgba(255, 247, 209, 0.85) 50%,
+        rgba(220, 231, 226, 0.72) 100%
+      );
+      border-top: 1.5px solid #d4af37;
+      border-bottom: 1.5px solid #d4af37;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), inset 0 -1px 0 rgba(108, 72, 21, 0.25);
+    }
+
+    /* Fullscreen focus mode for guests scanning QR code */
+    body.fullscreen-mode .chrome-bar,
+    body.fullscreen-mode .helper-panel {
+      display: none !important;
+    }
+
+    body.fullscreen-mode .exit-fullscreen-fab {
+      display: flex !important;
+    }
+
+    body.fullscreen-mode .invitation-shell {
+      max-width: 680px;
+      padding-top: 1rem;
+      padding-bottom: 2.5rem;
+    }
+
+    /* Clean print styling */
+    @media print {
+      body {
+        background: #ffffff !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      #fireworksCanvas,
+      .ambient-sparkle-layer {
+        display: none !important;
+      }
+      .invitation-shell {
+        max-width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      .invitation-outer-card {
+        box-shadow: none !important;
+        border: 1.5px solid #d4af37 !important;
+      }
+    }
+
+    /* Full-viewport celebration canvas & ambient sparkle dust */
+    #fireworksCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 35;
+    }
+
+    .ambient-sparkle-layer {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 25;
+    }
+
+    .ambient-sparkle {
+      position: absolute;
+      border-radius: 9999px;
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.5);
+      animation: ambientSparkleDrift var(--dur, 4.5s) ease-in-out var(--delay, 0s) infinite;
+    }
+
+    .ambient-sparkle.star-glint {
+      border-radius: 2px;
+      animation: ambientGlintPulse var(--dur, 3.8s) ease-in-out var(--delay, 0s) infinite;
+    }
+
+    @keyframes ambientSparkleDrift {
+      0% {
+        opacity: 0;
+        transform: translate(-50%, 10px) scale(0.45);
+      }
+      25% {
+        opacity: var(--peak-opacity, 0.85);
+        transform: translate(-50%, -8px) scale(1.1);
+      }
+      65% {
+        opacity: calc(var(--peak-opacity, 0.85) * 0.55);
+        transform: translate(-50%, -28px) scale(0.9);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(-50%, -48px) scale(0.35);
+      }
+    }
+
+    @keyframes ambientGlintPulse {
+      0%, 100% {
+        opacity: 0;
+        transform: translate(-50%, -50%) rotate(0deg) scale(0.4);
+      }
+      50% {
+        opacity: var(--peak-opacity, 0.9);
+        transform: translate(-50%, -50%) rotate(45deg) scale(1.25);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .ambient-sparkle {
+        animation: none !important;
+        opacity: 0.35;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-[#9AB1A7]/30 selection:text-[#2E2920]">
+  <!-- Ambient Floating Gold & Rose Sparkle Dust Layer -->
+  <div id="ambientSparkleLayer" class="ambient-sparkle-layer no-print" aria-hidden="true"></div>
+
+  <!-- Celebratory Engagement Fireworks Canvas -->
+  <canvas id="fireworksCanvas" class="no-print" aria-hidden="true"></canvas>
+
+  <!-- Top Compact Action Bar (Hidden in Fullscreen & Print) -->
+  <header class="chrome-bar no-print sticky top-0 z-30 border-b border-[#D4AF37]/45 bg-[#F8F6F0]/90 backdrop-blur-md">
+    <div class="mx-auto flex max-w-2xl items-center justify-between gap-2 px-3 py-2.5 sm:px-5">
+      <div class="flex items-center gap-2 min-w-0">
+        <span class="inline-block h-2.5 w-2.5 shrink-0 rounded-full bg-[#D4AF37] ring-2 ring-[#9AB1A7]/40"></span>
+        <span class="truncate text-xs sm:text-sm font-bold text-[#3F544A]">
+          ប៊ុនរិត &amp; ចាន់រ៉ុង • ពិធីភ្ជាប់ពាក្យ
+        </span>
+      </div>
+
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <button
+          id="replayFireworksBtn"
+          type="button"
+          class="rounded-xl border border-[#D4AF37] bg-gradient-to-r from-[#FFF7D1] via-[#FFE59E] to-[#FFF7D1] px-2.5 py-2 text-xs font-bold text-[#5C3E10] shadow-sm transition hover:brightness-105 active:scale-[0.99]"
+          aria-label="Replay Engagement Fireworks"
+        >
+          ✦ កាំជ្រួចអបអរ
+        </button>
+
+        <button
+          id="toggleFullscreenBtn"
+          type="button"
+          class="rounded-xl border border-[#D4AF37]/70 bg-[#FFF7D1]/60 px-2.5 py-2 text-xs font-bold text-[#2E2920] shadow-sm transition hover:bg-[#FFF7D1] active:scale-[0.99]"
+          aria-label="Toggle Full-Screen View"
+        >
+          ពេញអេក្រង់
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Floating Exit Fullscreen Button -->
+  <button
+    id="exitFullscreenFab"
+    type="button"
+    class="exit-fullscreen-fab no-print fixed bottom-4 right-4 z-40 hidden items-center gap-1.5 rounded-full border border-[#D4AF37] bg-[#2E2920]/90 px-4 py-2.5 text-xs font-bold text-[#FFF7D1] shadow-lg backdrop-blur-sm transition hover:bg-[#2E2920]"
+  >
+    <span>✕ ចាកចេញពីពេញអេក្រង់</span>
+  </button>
+
+  <!-- Main Invitation Container -->
+  <main class="invitation-shell mx-auto w-full max-w-xl px-3 py-6 sm:px-5 sm:py-8">
+    <article
+      class="invitation-outer-card animate-soft-in relative overflow-hidden rounded-3xl p-3.5 sm:p-6"
+    >
+      <!-- Four Gold Filigree Corner Motifs -->
+      <svg
+        class="pointer-events-none absolute top-1.5 left-1.5 h-14 w-14 sm:h-20 sm:w-20"
+        viewBox="0 0 100 100"
+        fill="none"
+        aria-hidden="true"
+      >
+        <defs>
+          <linearGradient id="goldCornerGrad" x1="0" y1="0" x2="100" y2="100" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#FFF7D1" />
+            <stop offset="35%" stop-color="#D4AF37" />
+            <stop offset="75%" stop-color="#8F6512" />
+            <stop offset="100%" stop-color="#4A2C04" />
+          </linearGradient>
+        </defs>
+        <path d="M8 92V34C8 17.43 21.43 4 38 4H92" stroke="url(#goldCornerGrad)" stroke-width="3" stroke-linecap="round" />
+        <path d="M18 82V38C18 24.75 28.75 14 42 14H82" stroke="url(#goldCornerGrad)" stroke-width="1.5" />
+        <path d="M22 22C30 16 42 18 46 27C40 30 30 28 22 22Z" fill="#FFF7D1" stroke="#B88A24" stroke-width="1.2" />
+        <path d="M22 22C16 30 18 42 27 46C30 40 28 30 22 22Z" fill="#E8CBC6" stroke="#B88A24" stroke-width="1.2" />
+        <circle cx="22" cy="22" r="4.5" fill="url(#goldCornerGrad)" />
+      </svg>
+
+      <svg
+        class="pointer-events-none absolute top-1.5 right-1.5 h-14 w-14 -scale-x-100 sm:h-20 sm:w-20"
+        viewBox="0 0 100 100"
+        fill="none"
+        aria-hidden="true"
+      >
+        <path d="M8 92V34C8 17.43 21.43 4 38 4H92" stroke="url(#goldCornerGrad)" stroke-width="3" stroke-linecap="round" />
+        <path d="M18 82V38C18 24.75 28.75 14 42 14H82" stroke="url(#goldCornerGrad)" stroke-width="1.5" />
+        <path d="M22 22C30 16 42 18 46 27C40 30 30 28 22 22Z" fill="#FFF7D1" stroke="#B88A24" stroke-width="1.2" />
+        <path d="M22 22C16 30 18 42 27 46C30 40 28 30 22 22Z" fill="#E8CBC6" stroke="#B88A24" stroke-width="1.2" />
+        <circle cx="22" cy="22" r="4.5" fill="url(#goldCornerGrad)" />
+      </svg>
+
+      <svg
+        class="pointer-events-none absolute bottom-1.5 left-1.5 h-14 w-14 -scale-y-100 sm:h-20 sm:w-20"
+        viewBox="0 0 100 100"
+        fill="none"
+        aria-hidden="true"
+      >
+        <path d="M8 92V34C8 17.43 21.43 4 38 4H92" stroke="url(#goldCornerGrad)" stroke-width="3" stroke-linecap="round" />
+        <path d="M18 82V38C18 24.75 28.75 14 42 14H82" stroke="url(#goldCornerGrad)" stroke-width="1.5" />
+        <circle cx="22" cy="22" r="4.5" fill="url(#goldCornerGrad)" />
+      </svg>
+
+      <svg
+        class="pointer-events-none absolute bottom-1.5 right-1.5 h-14 w-14 -scale-x-100 -scale-y-100 sm:h-20 sm:w-20"
+        viewBox="0 0 100 100"
+        fill="none"
+        aria-hidden="true"
+      >
+        <path d="M8 92V34C8 17.43 21.43 4 38 4H92" stroke="url(#goldCornerGrad)" stroke-width="3" stroke-linecap="round" />
+        <path d="M18 82V38C18 24.75 28.75 14 42 14H82" stroke="url(#goldCornerGrad)" stroke-width="1.5" />
+        <circle cx="22" cy="22" r="4.5" fill="url(#goldCornerGrad)" />
+      </svg>
+
+      <!-- Double Gold-Lined Inner Card Frame -->
+      <div class="double-gold-inner relative overflow-hidden rounded-2xl px-3.5 pt-5 pb-8 text-center sm:px-7 sm:pt-7 sm:pb-10">
+        <!-- Ornamental Khmer Pavilion Arch & Wreath Monogram Medallion -->
+        <div class="relative mx-auto max-w-md pt-2">
+          <!-- Pointed Khmer Pavilion Arch Crown -->
+          <svg
+            class="mx-auto -mb-2 h-16 w-full max-w-[340px] sm:h-20"
+            viewBox="0 0 360 95"
+            fill="none"
+            aria-hidden="true"
+          >
+            <defs>
+              <linearGradient id="archGoldGrad" x1="0" y1="0" x2="360" y2="95" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#6C4815" />
+                <stop offset="25%" stop-color="#FFD370" />
+                <stop offset="50%" stop-color="#FFF7D1" />
+                <stop offset="75%" stop-color="#D4AF37" />
+                <stop offset="100%" stop-color="#4A2C04" />
+              </linearGradient>
+            </defs>
+            <!-- Central Khmer Pinnacle & Sweeping Arch -->
+            <path
+              d="M180 6C186 18 192 26 202 32C242 42 292 62 342 88"
+              stroke="url(#archGoldGrad)"
+              stroke-width="3.5"
+              stroke-linecap="round"
+            />
+            <path
+              d="M180 6C174 18 168 26 158 32C118 42 68 62 18 88"
+              stroke="url(#archGoldGrad)"
+              stroke-width="3.5"
+              stroke-linecap="round"
+            />
+            <path
+              d="M180 18C184 26 190 32 198 37C234 46 278 64 324 88"
+              stroke="#D4AF37"
+              stroke-width="1.6"
+              stroke-dasharray="4 3"
+            />
+            <path
+              d="M180 18C176 26 170 32 162 37C126 46 82 64 36 88"
+              stroke="#D4AF37"
+              stroke-width="1.6"
+              stroke-dasharray="4 3"
+            />
+            <!-- Crest Gem -->
+            <polygon points="180,2 187,13 180,22 173,13" fill="#FFF7D1" stroke="#B88A24" stroke-width="1.4" />
+          </svg>
+
+          <!-- Monogram Medallion with Floral & Gold Filigree Ring -->
+          <div class="relative mx-auto -mt-3 rounded-[2.2rem] border-2 border-[#D4AF37] bg-gradient-to-b from-[#FFFFFF]/95 via-[#FAF7F0]/95 to-[#EEF4F0]/90 px-4 py-6 shadow-[0_10px_26px_-8px_rgba(108,72,21,0.28),inset_0_0_0_2px_rgba(255,247,209,0.9)] sm:px-7 sm:py-7">
+            <!-- Top Blush & Ivory Rose Accent -->
+            <div class="mx-auto mb-2 flex items-center justify-center gap-2">
+              <span class="h-2.5 w-2.5 rounded-full bg-[#E8CBC6] ring-1 ring-[#D4AF37]"></span>
+              <span class="h-3.5 w-3.5 rounded-full bg-[#FFF7D1] ring-1 ring-[#B88A24]"></span>
+              <span class="h-2.5 w-2.5 rounded-full bg-[#C99E9B] ring-1 ring-[#D4AF37]"></span>
+            </div>
+
+            <p class="font-latin-display text-xs uppercase tracking-[0.24em] text-[#5E776B] sm:text-sm">
+              Engagement Monogram
+            </p>
+
+            <div class="mt-2 overflow-visible pt-1">
+              <p class="font-khmer-title gold-foil-text text-2xl sm:text-4xl">
+                ប៊ុនរិត &amp; ចាន់រ៉ុង
+              </p>
+            </div>
+
+            <p class="font-latin-display mt-1 text-lg italic font-semibold text-[#4B6054] sm:text-xl">
+              Bunrith &amp; Chanrong
+            </p>
+
+            <!-- Bottom Floral & Gold Filigree Accent -->
+            <div class="mx-auto mt-3 flex items-center justify-center gap-2">
+              <span class="h-[1px] w-10 bg-gradient-to-r from-transparent to-[#D4AF37]"></span>
+              <span class="h-2.5 w-2.5 rotate-45 border border-[#8F6512] bg-[#FFD370]"></span>
+              <span class="h-3 w-3 rounded-full bg-[#E8CBC6] ring-1 ring-[#B88A24]"></span>
+              <span class="h-2.5 w-2.5 rotate-45 border border-[#8F6512] bg-[#FFD370]"></span>
+              <span class="h-[1px] w-10 bg-gradient-to-l from-transparent to-[#D4AF37]"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ceremony Title -->
+        <div class="mt-6 overflow-visible pt-2">
+          <h1 class="font-khmer-title gold-foil-text text-xl sm:text-2xl md:text-3xl">
+            សិរីមង្គលពិធីភ្ជាប់ពាក្យ
+          </h1>
+
+          <p class="font-khmer-title mt-2 text-base text-[#4B6054] sm:text-lg">
+            សូមគោរពអញ្ជើញ
+          </p>
+
+          <p class="font-khmer-body mx-auto mt-1 max-w-md text-xs text-[#4C4538] sm:text-sm">
+            ឯកឧត្តម លោកជំទាវ អ្នកឧកញ៉ា លោក លោកស្រី កញ្ញា និងប្រិយមិត្តអញ្ជើញចូលរួមជាកិត្តិយសក្នុងពិធីភ្ជាប់ពាក្យរបស់កូនប្រុស-កូនស្រីយើងខ្ញុំ
+          </p>
+        </div>
+
+        <!-- Gold-Trimmed Guest / Card Banner Strip -->
+        <div class="gold-ribbon-plate mx-auto my-5 max-w-md rounded-xl px-4 py-2.5">
+          <p class="font-khmer-body text-xs font-bold tracking-wide text-[#5C3E10] sm:text-sm">
+            កិត្តិយសដ៏ខ្ពង់ខ្ពស់ • ពិធីភ្ជាប់ពាក្យ ឆ្នាំ២០២៦
+          </p>
+        </div>
+
+        <!-- Event Date, Time & Venue Details -->
+        <section
+          aria-label="Event Schedule and Venue"
+          class="space-y-3 rounded-2xl border border-[#D4AF37]/50 bg-[#FAF7F0]/90 p-4 text-left shadow-sm sm:p-5"
+        >
+          <div class="flex items-start gap-3">
+            <span class="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-[#D4AF37] bg-[#FFF7D1] text-xs font-bold text-[#6C4815]">
+              ១
+            </span>
+            <div>
+              <p class="text-xs font-bold uppercase tracking-wider text-[#5E776B]">
+                កាលបរិច្ឆេទ • Date &amp; Time
+              </p>
+              <p class="font-khmer-body text-sm font-bold text-[#2E2920] sm:text-base">
+                ថ្ងៃសៅរ៍ ទី២០ ខែធ្នូ ឆ្នាំ២០២៦ • ម៉ោង ៨:០០ព្រឹក
+              </p>
+              <p class="font-latin-display text-sm text-[#5A5244]">
+                Saturday, December 20, 2026 at 8:00 AM
+              </p>
+            </div>
+          </div>
+
+          <div class="border-t border-[#D4AF37]/30"></div>
+
+          <div class="flex items-start gap-3">
+            <span class="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-[#D4AF37] bg-[#FFF7D1] text-xs font-bold text-[#6C4815]">
+              ២
+            </span>
+            <div class="flex-1">
+              <p class="text-xs font-bold uppercase tracking-wider text-[#5E776B]">
+                ទីតាំងប្រារព្ធពិធី • Venue
+              </p>
+              <p id="venueAddressText" class="font-khmer-body text-sm font-bold text-[#2E2920] sm:text-base">
+                ស្ថិតនៅគេហដ្ឋានខាងស្រី ភូមិ ក្រសាជេត ឃុំ រំចេក ស្រុក ព្រះស្ដេច ខេត្តព្រៃវែង
+              </p>
+              <p class="font-latin-display text-sm text-[#5A5244]">
+                Bride&apos;s Residence, Krasa​ Jet Village, Romchek Commune, Preah Sdach District, Prey Veng Province
+              </p>
+
+              <!-- Interactive Map & Copy Address Controls -->
+              <div class="no-print mt-3 flex flex-wrap items-center gap-2">
+                <a
+                  id="googleMapsLink"
+                  href="https://www.google.com/maps/search/?api=1&query=Preah+Sdach+Prey+Veng+Cambodia"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1.5 rounded-xl border border-[#D4AF37] bg-[#FFF7D1]/80 px-3 py-1.5 text-xs font-bold text-[#5C3E10] shadow-sm transition hover:bg-[#FFF7D1]"
+                >
+                  <span>បើកផែនទី Google Maps</span>
+                </a>
+
+                <button
+                  id="copyAddressBtn"
+                  type="button"
+                  class="inline-flex items-center gap-1.5 rounded-xl border border-[#9AB1A7]/70 bg-[#DCE7E2]/70 px-3 py-1.5 text-xs font-bold text-[#3F544A] shadow-sm transition hover:bg-[#DCE7E2]"
+                >
+                  <span>ចម្លងអាសយដ្ឋាន</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Closing Blessing -->
+        <p class="font-khmer-body mt-5 text-xs italic text-[#4C4538] sm:text-sm">
+          វត្តមានដ៏ឧត្តុង្គឧត្តមរបស់លោក លោកស្រី គឺជាកិត្តិយសដ៏ធំធេងសម្រាប់គ្រួសារយើងខ្ញុំ។
+        </p>
+
+        <!-- Subtle Interactive Sparkle Hint -->
+        <p class="no-print mt-2 text-[11px] font-bold tracking-wide text-[#5E776B]">
+          ✦ ចុចឬប៉ះលើធៀបដើម្បីបាញ់ពន្លឺផ្កាយអបអរ • Tap anywhere for extra sparkles ✦
+        </p>
+
+        <!-- Bottom Blush Rose & Ivory Bouquet with Gold Highlights (Inline SVG) -->
+        <div class="pointer-events-none mx-auto mt-5 max-w-md" aria-hidden="true">
+          <svg
+            class="mx-auto h-24 w-full sm:h-28"
+            viewBox="0 0 420 115"
+            fill="none"
+          >
+            <defs>
+              <radialGradient id="blushRoseGrad" cx="40%" cy="35%" r="65%">
+                <stop offset="0%" stop-color="#FFF9F7" />
+                <stop offset="55%" stop-color="#E8CBC6" />
+                <stop offset="100%" stop-color="#C99E9B" />
+              </radialGradient>
+              <radialGradient id="ivoryRoseGrad" cx="40%" cy="35%" r="65%">
+                <stop offset="0%" stop-color="#FFFFFF" />
+                <stop offset="65%" stop-color="#FAF3E6" />
+                <stop offset="100%" stop-color="#DFC9A6" />
+              </radialGradient>
+              <linearGradient id="bouquetGoldGrad" x1="0" y1="0" x2="420" y2="115" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#6C4815" />
+                <stop offset="30%" stop-color="#FFD370" />
+                <stop offset="50%" stop-color="#FFF7D1" />
+                <stop offset="70%" stop-color="#D4AF37" />
+                <stop offset="100%" stop-color="#4A2C04" />
+              </linearGradient>
+            </defs>
+
+            <!-- Soft Celadon & Gold Leaves -->
+            <ellipse cx="75" cy="72" rx="34" ry="12" transform="rotate(-18 75 72)" fill="#9AB1A7" fill-opacity="0.55" stroke="#B88A24" stroke-width="1" />
+            <ellipse cx="345" cy="72" rx="34" ry="12" transform="rotate(18 345 72)" fill="#9AB1A7" fill-opacity="0.55" stroke="#B88A24" stroke-width="1" />
+            <ellipse cx="130" cy="84" rx="28" ry="10" transform="rotate(-10 130 84)" fill="#DCE7E2" stroke="#D4AF37" stroke-width="1" />
+            <ellipse cx="290" cy="84" rx="28" ry="10" transform="rotate(10 290 84)" fill="#DCE7E2" stroke="#D4AF37" stroke-width="1" />
+
+            <!-- Gold Flourish Scroll Below Bouquet -->
+            <path
+              d="M110 98C155 88 185 104 210 108C235 104 265 88 310 98"
+              stroke="url(#bouquetGoldGrad)"
+              stroke-width="2.5"
+              stroke-linecap="round"
+            />
+            <circle cx="210" cy="107" r="4" fill="#FFD370" stroke="#8F6512" stroke-width="1.2" />
+
+            <!-- Center & Flanking Roses -->
+            <circle cx="210" cy="64" r="22" fill="url(#blushRoseGrad)" stroke="#C99E9B" stroke-width="1.2" />
+            <path d="M202 64C202 58 214 56 218 62C220 67 212 72 206 70" stroke="#B58582" stroke-width="1.4" fill="none" />
+
+            <circle cx="164" cy="70" r="18" fill="url(#ivoryRoseGrad)" stroke="#D4AF37" stroke-width="1.1" />
+            <path d="M158 70C158 65 168 64 171 69C172 73 166 77 161 75" stroke="#C9A86A" stroke-width="1.3" fill="none" />
+
+            <circle cx="256" cy="70" r="18" fill="url(#ivoryRoseGrad)" stroke="#D4AF37" stroke-width="1.1" />
+            <path d="M250 70C250 65 260 64 263 69C264 73 258 77 253 75" stroke="#C9A86A" stroke-width="1.3" fill="none" />
+
+            <circle cx="118" cy="76" r="14" fill="url(#blushRoseGrad)" stroke="#C99E9B" stroke-width="1" />
+            <circle cx="302" cy="76" r="14" fill="url(#blushRoseGrad)" stroke="#C99E9B" stroke-width="1" />
+          </svg>
+        </div>
+      </div>
+    </article>
+
+    <!-- Status / Toast Banner (Hidden in Fullscreen & Print) -->
+    <div
+      id="statusMessage"
+      role="status"
+      aria-live="polite"
+      class="helper-panel no-print mt-4 hidden rounded-xl border border-[#6F8578]/35 bg-white/90 px-4 py-2.5 text-xs font-bold text-[#2F2A22] shadow-sm"
+    ></div>
+  </main>
+
+  <script>
+    (function () {
+      const fullscreenBtn = document.getElementById("toggleFullscreenBtn");
+      const exitFullscreenFab = document.getElementById("exitFullscreenFab");
+      const replayFireworksBtn = document.getElementById("replayFireworksBtn");
+      const statusMessage = document.getElementById("statusMessage");
+      const copyAddressBtn = document.getElementById("copyAddressBtn");
+      const venueAddressText = document.getElementById("venueAddressText");
+      const fireworksCanvas = document.getElementById("fireworksCanvas");
+      const ambientSparkleLayer = document.getElementById("ambientSparkleLayer");
+
+      let statusTimeout = null;
+      const prefersReducedMotion =
+        window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      function showStatus(msg) {
+        if (!statusMessage) return;
+        statusMessage.textContent = msg;
+        statusMessage.classList.remove("hidden");
+        if (statusTimeout) clearTimeout(statusTimeout);
+        statusTimeout = setTimeout(() => {
+          statusMessage.classList.add("hidden");
+        }, 4000);
+      }
+
+      // Build continuous ambient floating gold & blush-rose sparkle dust
+      function initAmbientSparkles() {
+        if (!ambientSparkleLayer) return;
+        ambientSparkleLayer.innerHTML = "";
+        const count = window.innerWidth < 640 ? 22 : 34;
+        const palette = ["#FFF7D1", "#FFD370", "#D4AF37", "#E8CBC6", "#DCE7E2", "#FFFDF2"];
+
+        for (let i = 0; i < count; i++) {
+          const el = document.createElement("span");
+          const isGlint = i % 3 === 0;
+          const size = isGlint ? 5 + (i % 4) * 2 : 3 + (i % 3) * 1.5;
+          const color = palette[i % palette.length];
+          const left = ((i * 37 + 11) % 96) + 2;
+          const top = ((i * 53 + 17) % 88) + 6;
+          const dur = (3.4 + (i % 5) * 0.85).toFixed(2) + "s";
+          const delay = ((i * 0.37) % 4.5).toFixed(2) + "s";
+          const peakOpacity = (0.55 + (i % 4) * 0.1).toFixed(2);
+
+          el.className = isGlint ? "ambient-sparkle star-glint" : "ambient-sparkle";
+          el.style.width = size + "px";
+          el.style.height = size + "px";
+          el.style.left = left + "%";
+          el.style.top = top + "%";
+          el.style.backgroundColor = color;
+          el.style.boxShadow = `0 0 ${Math.round(size * 2.4)}px ${color}`;
+          el.style.setProperty("--dur", dur);
+          el.style.setProperty("--delay", delay);
+          el.style.setProperty("--peak-opacity", peakOpacity);
+
+          ambientSparkleLayer.appendChild(el);
+        }
+      }
+
+      // Multi-stage celebratory fireworks engine
+      const ctx = fireworksCanvas ? fireworksCanvas.getContext("2d") : null;
+      const sparks = [];
+      const glints = [];
+      const burstTimers = [];
+      let rafId = null;
+
+      const sparkPalette = [
+        "#FFF7D1", // champagne highlight
+        "#FFD370", // bright foil gold
+        "#D4AF37", // classic gold
+        "#FFFDF5", // warm white glint
+        "#E8CBC6", // soft blush rose
+        "#C99E9B", // dusty rose
+        "#9AB1A7"  // celadon accent
+      ];
+
+      function resizeFireworksCanvas() {
+        if (!fireworksCanvas || !ctx) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        fireworksCanvas.width = Math.floor(w * dpr);
+        fireworksCanvas.height = Math.floor(h * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function spawnBurst(cx, cy, options = {}) {
+        if (!ctx || prefersReducedMotion) return;
+        const count = options.count || 46;
+        const baseSpeed = options.speed || 4.2;
+        const includeGlints = options.glints !== false;
+
+        for (let i = 0; i < count; i++) {
+          const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.24;
+          const speed = baseSpeed * (0.42 + Math.random() * 0.78);
+          const color = sparkPalette[Math.floor(Math.random() * sparkPalette.length)];
+          const radius = 1.6 + Math.random() * 2.4;
+
+          sparks.push({
+            x: cx,
+            y: cy,
+            prevX: cx,
+            prevY: cy,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 0.85,
+            gravity: 0.068 + Math.random() * 0.03,
+            drag: 0.984,
+            alpha: 1,
+            decay: 0.011 + Math.random() * 0.009,
+            radius,
+            color,
+            twinklePhase: Math.random() * Math.PI * 2
+          });
+        }
+
+        if (includeGlints) {
+          const glintCount = Math.max(4, Math.floor(count / 8));
+          for (let g = 0; g < glintCount; g++) {
+            const angle = Math.random() * Math.PI * 2;
+            const dist = 12 + Math.random() * 34;
+            glints.push({
+              x: cx + Math.cos(angle) * dist,
+              y: cy + Math.sin(angle) * dist,
+              vx: Math.cos(angle) * 0.65,
+              vy: Math.sin(angle) * 0.65 - 0.3,
+              size: 5 + Math.random() * 6,
+              alpha: 1,
+              decay: 0.022 + Math.random() * 0.012,
+              rotation: Math.random() * Math.PI,
+              color: g % 2 === 0 ? "#FFF7D1" : "#FFD370"
+            });
+          }
+        }
+
+        if (!rafId) {
+          rafId = requestAnimationFrame(stepFireworks);
+        }
+      }
+
+      function drawFourPointGlint(g) {
+        ctx.save();
+        ctx.translate(g.x, g.y);
+        ctx.rotate(g.rotation);
+        ctx.globalAlpha = Math.max(0, g.alpha);
+        ctx.fillStyle = g.color;
+        ctx.shadowColor = g.color;
+        ctx.shadowBlur = 10;
+
+        const r = g.size;
+        const inner = r * 0.24;
+        ctx.beginPath();
+        ctx.moveTo(0, -r);
+        ctx.quadraticCurveTo(inner, -inner, r, 0);
+        ctx.quadraticCurveTo(inner, inner, 0, r);
+        ctx.quadraticCurveTo(-inner, inner, -r, 0);
+        ctx.quadraticCurveTo(-inner, -inner, 0, -r);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function stepFireworks() {
+        if (!ctx || !fireworksCanvas) {
+          rafId = null;
+          return;
+        }
+
+        ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+
+        for (let i = sparks.length - 1; i >= 0; i--) {
+          const p = sparks[i];
+          p.prevX = p.x;
+          p.prevY = p.y;
+          p.vx *= p.drag;
+          p.vy = p.vy * p.drag + p.gravity;
+          p.x += p.vx;
+          p.y += p.vy;
+          p.alpha -= p.decay;
+          p.twinklePhase += 0.25;
+
+          if (p.alpha <= 0) {
+            sparks.splice(i, 1);
+            continue;
+          }
+
+          const twinkle = 0.78 + 0.22 * Math.sin(p.twinklePhase);
+          const drawAlpha = Math.max(0, p.alpha * twinkle);
+
+          // Glowing ember trail
+          ctx.save();
+          ctx.globalAlpha = drawAlpha * 0.55;
+          ctx.strokeStyle = p.color;
+          ctx.lineWidth = p.radius * 0.85;
+          ctx.lineCap = "round";
+          ctx.beginPath();
+          ctx.moveTo(p.prevX, p.prevY);
+          ctx.lineTo(p.x, p.y);
+          ctx.stroke();
+
+          // Bright spark head
+          ctx.globalAlpha = drawAlpha;
+          ctx.fillStyle = p.color;
+          ctx.shadowColor = p.color;
+          ctx.shadowBlur = 8;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        for (let j = glints.length - 1; j >= 0; j--) {
+          const g = glints[j];
+          g.x += g.vx;
+          g.y += g.vy;
+          g.rotation += 0.04;
+          g.alpha -= g.decay;
+
+          if (g.alpha <= 0) {
+            glints.splice(j, 1);
+            continue;
+          }
+          drawFourPointGlint(g);
+        }
+
+        if (sparks.length > 0 || glints.length > 0) {
+          rafId = requestAnimationFrame(stepFireworks);
+        } else {
+          ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+          rafId = null;
+        }
+      }
+
+      function triggerCelebrationSequence() {
+        if (prefersReducedMotion) {
+          showStatus("✦ សូមអបអរសាទរពិធីភ្ជាប់ពាក្យ ប៊ុនរិត & ចាន់រ៉ុង ✦");
+          return;
+        }
+
+        while (burstTimers.length > 0) {
+          clearTimeout(burstTimers.pop());
+        }
+
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+
+        const choreography = [
+          { delay: 120, x: w * 0.5, y: h * 0.26, count: 58, speed: 4.5 },
+          { delay: 420, x: w * 0.24, y: h * 0.34, count: 44, speed: 3.8 },
+          { delay: 640, x: w * 0.76, y: h * 0.34, count: 44, speed: 3.8 },
+          { delay: 960, x: w * 0.5, y: h * 0.22, count: 64, speed: 5.0 },
+          { delay: 1280, x: w * 0.35, y: h * 0.45, count: 38, speed: 3.5 },
+          { delay: 1480, x: w * 0.65, y: h * 0.45, count: 38, speed: 3.5 }
+        ];
+
+        choreography.forEach((b) => {
+          const timerId = setTimeout(() => {
+            spawnBurst(b.x, b.y, { count: b.count, speed: b.speed, glints: true });
+          }, b.delay);
+          burstTimers.push(timerId);
+        });
+      }
+
+      // Interactive tap/click spark burst on document (ignoring interactive controls)
+      document.addEventListener("click", (event) => {
+        const target = event.target;
+        if (target && target.closest("button, a, input, textarea, select")) {
+          return;
+        }
+        spawnBurst(event.clientX, event.clientY, { count: 28, speed: 3.1, glints: true });
+      });
+
+      if (replayFireworksBtn) {
+        replayFireworksBtn.addEventListener("click", () => {
+          triggerCelebrationSequence();
+          showStatus("✦ កំពុងបាញ់កាំជ្រួចអបអរសាទរពិធីភ្ជាប់ពាក្យ ✦");
+        });
+      }
+
+      window.addEventListener("resize", () => {
+        resizeFireworksCanvas();
+        initAmbientSparkles();
+      });
+
+      window.addEventListener("DOMContentLoaded", () => {
+        resizeFireworksCanvas();
+        initAmbientSparkles();
+        triggerCelebrationSequence();
+      });
+
+      // Full-screen mode toggle (uses browser Fullscreen API with clean CSS fallback)
+      async function setFullscreenState(enable) {
+        try {
+          if (enable) {
+            document.body.classList.add("fullscreen-mode");
+            if (document.documentElement.requestFullscreen && !document.fullscreenElement) {
+              await document.documentElement.requestFullscreen().catch(() => {});
+            }
+            showStatus("បានបើករបៀបពេញអេក្រង់ (Full-Screen View)");
+          } else {
+            document.body.classList.remove("fullscreen-mode");
+            if (document.fullscreenElement && document.exitFullscreen) {
+              await document.exitFullscreen().catch(() => {});
+            }
+          }
+        } catch (err) {
+          document.body.classList.toggle("fullscreen-mode", enable);
+        }
+      }
+
+      fullscreenBtn.addEventListener("click", () => {
+        const isCurrentlyOn = document.body.classList.contains("fullscreen-mode");
+        setFullscreenState(!isCurrentlyOn);
+      });
+
+      exitFullscreenFab.addEventListener("click", () => {
+        setFullscreenState(false);
+      });
+
+      document.addEventListener("fullscreenchange", () => {
+        if (!document.fullscreenElement) {
+          document.body.classList.remove("fullscreen-mode");
+        }
+      });
+
+      // Copy link using execCommand fallback for iframe/hosting compatibility
+      function copyTextFallback(text) {
+        try {
+          const tempInput = document.createElement("textarea");
+          tempInput.value = text;
+          tempInput.setAttribute("readonly", "");
+          tempInput.style.position = "fixed";
+          tempInput.style.left = "-9999px";
+          document.body.appendChild(tempInput);
+          tempInput.select();
+          const ok = document.execCommand("copy");
+          document.body.removeChild(tempInput);
+          return ok;
+        } catch (e) {
+          return false;
+        }
+      }
+
+      // Copy venue address helper
+      if (copyAddressBtn && venueAddressText) {
+        copyAddressBtn.addEventListener("click", () => {
+          const address = venueAddressText.textContent.trim();
+          if (copyTextFallback(address)) {
+            showStatus("បានចម្លងអាសយដ្ឋានទីតាំងរួចរាល់");
+          } else {
+            showStatus("អាសយដ្ឋាន៖ " + address);
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
